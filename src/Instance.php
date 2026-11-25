@@ -29,6 +29,20 @@ abstract class Instance
     }
 
     /**
+     * @return ($class is object ? string : null|string)
+     */
+    public static function name(object|string $class): ?string
+    {
+        $namespace = static::namespace($class);
+
+        if ($namespace === null) {
+            return null;
+        }
+
+        return ClassNamespace::name($namespace);
+    }
+
+    /**
      * @template TClass of object
      *
      * @param  class-string<TClass>|TClass  $instance
