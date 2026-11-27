@@ -2,6 +2,7 @@
 
 namespace Mpietrucha\Support\Filesystem;
 
+use Mpietrucha\Support\ClassNamespace;
 use Mpietrucha\Support\Concerns\UtilizableStrings;
 use Mpietrucha\Support\Filesystem;
 use Mpietrucha\Support\Str;
@@ -12,9 +13,11 @@ abstract class Temporary
 
     public static function bucket(): string
     {
+        $vendor = get_called_class() |> ClassNamespace::vendor(...) |> Str::kebab(...);
+
         $bucket = static::utilize();
 
-        $directory = sprintf('%s-%s', 'mpietrucha', md5($bucket));
+        $directory = sprintf('%s-%s', $vendor, md5($bucket));
 
         return Path::build($directory, $bucket);
     }

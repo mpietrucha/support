@@ -35,11 +35,17 @@ abstract class ClassNamespace
 
     public static function parent(string $namespace, ?int $level = null): string
     {
+        $delimiter = static::delimiter();
+
+        if (Str::doesntContain($namespace, $delimiter)) {
+            return $namespace;
+        }
+
         if ($level === 0) {
             return $namespace;
         }
 
-        $namespace = Str::beforeLast($namespace, static::delimiter());
+        $namespace = Str::beforeLast($namespace, $delimiter);
 
         if ($level === null) {
             return $namespace;
@@ -50,6 +56,13 @@ abstract class ClassNamespace
         }
 
         return static::parent($namespace, --$level);
+    }
+
+    public static function vendor(string $namespace): string
+    {
+        $level = PHP_INT_MAX;
+
+        return static::parent($namespace, $level);
     }
 
     public static function toPath(string $namespace): string

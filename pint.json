@@ -8,6 +8,5 @@
         "concat_space": {
             "spacing": "one"
         }
-    },
-    "notPath": ["src/Enumerable/Contracts/EnumerableInterface.php"]
+    }
 }
