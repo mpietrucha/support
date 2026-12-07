@@ -56,6 +56,11 @@ trait InteractsWithString
         return ' ';
     }
 
+    public static function colon(): string
+    {
+        return ':';
+    }
+
     public static function nullWhenEmpty(string $value): ?string
     {
         return $value === static::none() ? null : $value;
