@@ -37,7 +37,7 @@ readonly class Forward
 
         if ($namespace === null) {
             /** @var string $target */
-            InvalidArgumentException::throw('Invalid forwad target `%s`', $target);
+            InvalidArgumentException::throw('Invalid forward target `%s`', $target);
         }
 
         try {

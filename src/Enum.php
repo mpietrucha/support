@@ -46,7 +46,7 @@ abstract class Enum
         $class ??= EnumInterface::class;
 
         if (Instance::isNot($enum, $class)) {
-            RuntimeException::throw('Enum `%s` must implement %s', $enum, $class);
+            InvalidArgumentException::throw('Enum `%s` must implement %s', $enum, $class);
         }
 
         return $enum;

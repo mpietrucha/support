@@ -5,7 +5,7 @@ namespace Mpietrucha\Support\Enums\Concerns;
 use Illuminate\Support\Collection;
 use Mpietrucha\Support\Enum;
 use Mpietrucha\Support\Enums\Contracts\EnumInterface;
-use Mpietrucha\Support\Exception\RuntimeException;
+use Mpietrucha\Support\Exception\InvalidArgumentException;
 
 /**
  * @phpstan-require-implements EnumInterface
@@ -21,7 +21,7 @@ trait InteractsWithEnum
         }
 
         if (! is_string($value)) {
-            RuntimeException::throw('Enum `%s` cannot be build from value of type `%s`', $enum, get_debug_type($value));
+            InvalidArgumentException::throw('Enum `%s` cannot be built from value of type `%s`', $enum, get_debug_type($value));
         }
 
         /** @var static */
