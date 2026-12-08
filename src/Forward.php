@@ -10,17 +10,27 @@ use Throwable;
 /**
  * @phpstan-type ForwardTarget object|class-string
  * @phpstan-type ForwardSource class-string
+ * @phpstan-type ForwardArguments iterable<mixed>
  */
-readonly class Forward
+class Forward
 {
     use Makeable;
+
+    protected ?object $decorator = null;
 
     /**
      * @param  ForwardTarget  $target
      * @param  ForwardSource  $source
      */
-    public function __construct(public object|string $target, public string $source)
+    public function __construct(public readonly object|string $target, public readonly string $source)
     {
+    }
+
+    public function decorate(object $decorator): static
+    {
+        $this->decorator = $decorator;
+
+        return $this;
     }
 
     public function get(string $method, mixed ...$arguments): mixed
@@ -29,7 +39,7 @@ readonly class Forward
     }
 
     /**
-     * @param  iterable<mixed>  $arguments
+     * @param  ForwardArguments  $arguments
      */
     public function eval(string $method, iterable $arguments): mixed
     {
@@ -41,7 +51,7 @@ readonly class Forward
         }
 
         try {
-            return match (true) {
+            $result = match (true) {
                 is_string($target) => $target::$method(...$arguments),
                 is_object($target) => $target->$method(...$arguments),
             };
@@ -59,5 +69,11 @@ readonly class Forward
 
             throw $throwable;
         }
+
+        if (! $decorator = $this->decorator) {
+            return $result;
+        }
+
+        return $result === $target ? $decorator : $result;
     }
 }
