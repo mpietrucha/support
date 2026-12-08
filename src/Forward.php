@@ -4,6 +4,7 @@ namespace Mpietrucha\Support;
 
 use Mpietrucha\Support\Concerns\Makeable;
 use Mpietrucha\Support\Exception\BadMethodCallException;
+use Mpietrucha\Support\Exception\InvalidArgumentException;
 use Throwable;
 
 /**
@@ -36,7 +37,7 @@ readonly class Forward
 
         if ($namespace === null) {
             /** @var string $target */
-            BadMethodCallException::throw('Invalid forwad target `%s`', $target);
+            InvalidArgumentException::throw('Invalid forwad target `%s`', $target);
         }
 
         try {
