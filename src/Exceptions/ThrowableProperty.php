@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\Exception;
+namespace Mpietrucha\Support\Exceptions;
 
-use Mpietrucha\Support\Enums\Concerns\InteractsWithEnum;
-use Mpietrucha\Support\Enums\Contracts\EnumInterface;
+use Mpietrucha\Support\Enum\Concerns\InteractsWithEnum;
+use Mpietrucha\Support\Enum\Contracts\EnumInterface;
 
 enum ThrowableProperty: string implements EnumInterface
 {

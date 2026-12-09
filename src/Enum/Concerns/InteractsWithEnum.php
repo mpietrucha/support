@@ -1,11 +1,11 @@
 <?php
 
-namespace Mpietrucha\Support\Enums\Concerns;
+namespace Mpietrucha\Support\Enum\Concerns;
 
 use Illuminate\Support\Collection;
 use Mpietrucha\Support\Enum;
-use Mpietrucha\Support\Enums\Contracts\EnumInterface;
-use Mpietrucha\Support\Exception\InvalidArgumentException;
+use Mpietrucha\Support\Enum\Contracts\EnumInterface;
+use Mpietrucha\Support\Exceptions\InvalidArgumentException;
 
 /**
  * @phpstan-require-implements EnumInterface

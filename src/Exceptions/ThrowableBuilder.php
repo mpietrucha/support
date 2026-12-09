@@ -1,6 +1,6 @@
 <?php
 
-namespace Mpietrucha\Support\Exception;
+namespace Mpietrucha\Support\Exceptions;
 
 use Closure;
 use Illuminate\Contracts\Support\Arrayable;

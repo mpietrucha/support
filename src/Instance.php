@@ -5,7 +5,7 @@ namespace Mpietrucha\Support;
 use Closure;
 use Composer\Autoload\ClassLoader;
 use Illuminate\Support\Collection;
-use Mpietrucha\Support\Exception\RuntimeException;
+use Mpietrucha\Support\Exceptions\RuntimeException;
 use Mpietrucha\Support\Filesystem\Path;
 use Mpietrucha\Support\Instance\BindExceptionHandler;
 use Mpietrucha\Support\Instance\SerializableInstance;

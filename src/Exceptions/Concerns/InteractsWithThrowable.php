@@ -1,12 +1,12 @@
 <?php
 
-namespace Mpietrucha\Support\Exception\Concerns;
+namespace Mpietrucha\Support\Exceptions\Concerns;
 
 use Closure;
 use Illuminate\Support\Collection;
 use Mpietrucha\Support\Backtrace;
 use Mpietrucha\Support\Backtrace\Frame;
-use Mpietrucha\Support\Exception\ThrowableBuilder;
+use Mpietrucha\Support\Exceptions\ThrowableBuilder;
 use Mpietrucha\Support\Instance;
 use Mpietrucha\Support\Reflection\ReflectionThrowable;
 use Throwable;

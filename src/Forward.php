@@ -3,8 +3,8 @@
 namespace Mpietrucha\Support;
 
 use Mpietrucha\Support\Concerns\Makeable;
-use Mpietrucha\Support\Exception\BadMethodCallException;
-use Mpietrucha\Support\Exception\InvalidArgumentException;
+use Mpietrucha\Support\Exceptions\BadMethodCallException;
+use Mpietrucha\Support\Exceptions\InvalidArgumentException;
 use Throwable;
 
 /**

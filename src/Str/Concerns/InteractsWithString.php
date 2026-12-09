@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Mpietrucha\Support\Str\Concerns;
 
-use Mpietrucha\Support\Stubs\StubRenderer;
+use Mpietrucha\Support\StubRenderer;
 
 /**
  * @phpstan-import-type StubReplacements from StubRenderer

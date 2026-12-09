@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Mpietrucha\Support\Reflection;
 
-use Mpietrucha\Support\Exception\ThrowableProperty;
+use Mpietrucha\Support\Exceptions\ThrowableProperty;
 use Mpietrucha\Support\Instance;
 use Mpietrucha\Support\Reflection;
 use ReflectionProperty;

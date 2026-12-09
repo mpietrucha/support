@@ -4,10 +4,9 @@ namespace Mpietrucha\Support;
 
 use Composer\Autoload\ClassLoader;
 use Illuminate\Filesystem\Filesystem as IlluminateFilesystem;
-use Mpietrucha\Support\Exception\RuntimeException;
+use Mpietrucha\Support\Exceptions\RuntimeException;
 use Mpietrucha\Support\Filesystem\Path;
 use Mpietrucha\Support\Forward\Concerns\Forwardable;
-use Mpietrucha\Support\Stubs\StubRenderer;
 use Symfony\Component\Process\Process;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\Enums\Contracts;
+namespace Mpietrucha\Support\Enum\Contracts;
 
 use Illuminate\Support\Collection;
 use UnitEnum;

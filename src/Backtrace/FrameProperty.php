@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Mpietrucha\Support\Backtrace;
 
-use Mpietrucha\Support\Enums\Concerns\InteractsWithEnum;
-use Mpietrucha\Support\Enums\Contracts\EnumInterface;
+use Mpietrucha\Support\Enum\Concerns\InteractsWithEnum;
+use Mpietrucha\Support\Enum\Contracts\EnumInterface;
 
 enum FrameProperty: string implements EnumInterface
 {

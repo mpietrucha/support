@@ -3,9 +3,9 @@
 namespace Mpietrucha\Support;
 
 use BackedEnum;
-use Mpietrucha\Support\Enums\Contracts\EnumInterface;
-use Mpietrucha\Support\Exception\InvalidArgumentException;
-use Mpietrucha\Support\Exception\RuntimeException;
+use Mpietrucha\Support\Enum\Contracts\EnumInterface;
+use Mpietrucha\Support\Exceptions\InvalidArgumentException;
+use Mpietrucha\Support\Exceptions\RuntimeException;
 use UnitEnum;
 
 abstract class Enum

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\Exception;
+namespace Mpietrucha\Support\Exceptions;
 
-use Mpietrucha\Support\Exception\Concerns\InteractsWithThrowable;
+use Mpietrucha\Support\Exceptions\Concerns\InteractsWithThrowable;
 
 class BadFunctionCallException extends \BadFunctionCallException
 {

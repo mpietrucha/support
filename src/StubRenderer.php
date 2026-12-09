@@ -1,10 +1,8 @@
 <?php
 
-namespace Mpietrucha\Support\Stubs;
+namespace Mpietrucha\Support;
 
 use Illuminate\Support\Collection;
-use Mpietrucha\Support\Filesystem;
-use Mpietrucha\Support\Str;
 
 /**
  * @phpstan-type StubReplacements array<string, string>
