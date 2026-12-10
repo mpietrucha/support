@@ -100,7 +100,7 @@ abstract class Path
 
     public static function shard(string $path, int $levels = 2, int $length = 2, string $algorithm = 'md5'): string
     {
-        $seed = hash($path, $algorithm);
+        $seed = hash($algorithm, $path);
 
         $parts = Str::of($seed)->split($length)->take($levels)->push($path);
 
