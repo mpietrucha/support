@@ -97,4 +97,13 @@ abstract class Path
     {
         return static::build($path, Cwd::get());
     }
+
+    public static function shard(string $path, int $levels = 2, int $length = 2, string $algorithm = 'md5'): string
+    {
+        $seed = hash($path, $algorithm);
+
+        $parts = Str::of($seed)->split($length)->take($levels)->push($path);
+
+        return static::join(...$parts);
+    }
 }
