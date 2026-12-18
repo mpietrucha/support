@@ -9,6 +9,6 @@ trait Cloneable
      */
     public function clone(array $properties = []): static
     {
-        return clone ($this, $properties);
+        return clone($this, $properties);
     }
 }
