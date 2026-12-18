@@ -41,7 +41,7 @@ abstract class Temporary
     {
         $path = Path::build(
             Path::join((string) $directory, $name ?? Str::random(32)),
-            static::bucket()
+            static::bucket(),
         );
 
         if (is_string($name)) {
