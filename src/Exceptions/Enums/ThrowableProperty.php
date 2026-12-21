@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\Exceptions;
+namespace Mpietrucha\Support\Exceptions\Enums;
 
 use Mpietrucha\Support\Enum\Concerns\InteractsWithEnum;
 use Mpietrucha\Support\Enum\Contracts\EnumInterface;

@@ -4,6 +4,7 @@ namespace Mpietrucha\Support\Backtrace;
 
 use Illuminate\Contracts\Support\Arrayable;
 use Mpietrucha\Support\Arr;
+use Mpietrucha\Support\Backtrace\Enums\FrameProperty;
 use Mpietrucha\Support\Concerns\Makeable;
 
 /**

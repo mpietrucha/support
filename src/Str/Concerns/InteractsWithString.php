@@ -74,8 +74,8 @@ trait InteractsWithString
     /**
      * @param  StubReplacements  $replacements
      */
-    public static function stub(string $value, array $replacements, ?string $prefix = null, ?string $suffix = null): string
+    public static function stub(string $stub, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        return StubRenderer::render($value, $replacements, $prefix, $suffix);
+        return StubRenderer::render($stub, $replacements, $prefix, $suffix);
     }
 }

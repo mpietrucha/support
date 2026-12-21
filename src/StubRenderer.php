@@ -22,19 +22,22 @@ class StubRenderer
     /**
      * @param  StubReplacements  $replacements
      */
-    public static function render(string $value, array $replacements, ?string $prefix = null, ?string $suffix = null): string
+    public static function render(string $stub, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        $prefix ??= static::getDefaultPrefix();
-        $suffix ??= static::getDefaultSuffix();
+        $replacements = Collection::make($replacements);
 
-        return Collection::make($replacements)->reduce(static function (string $value, string $replacement, string $name) use ($prefix, $suffix): string {
+        if ($replacements->isEmpty()) {
+            return $stub;
+        }
+
+        return $replacements->reduce(static function (string $stub, string $value, string $name) use ($prefix, $suffix): string {
             $replacements = [
-                sprintf('%s%s%s', $prefix, $name, $suffix),
+                $prefix . $name . $suffix,
                 sprintf('%s %s %s', $prefix, $name, $suffix),
             ];
 
-            return Str::replace($replacements, $replacement, $value);
-        }, $value);
+            return Str::replace($replacements, $value, $stub);
+        }, $stub);
     }
 
     /**
@@ -42,8 +45,8 @@ class StubRenderer
      */
     public static function file(string $path, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        $value = Filesystem::get($path);
+        $stub = Filesystem::get($path);
 
-        return static::render($value, $replacements, $prefix, $suffix);
+        return static::render($stub, $replacements, $prefix, $suffix);
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\Backtrace;
+namespace Mpietrucha\Support\Backtrace\Enums;
 
 use Mpietrucha\Support\Enum\Concerns\InteractsWithEnum;
 use Mpietrucha\Support\Enum\Contracts\EnumInterface;

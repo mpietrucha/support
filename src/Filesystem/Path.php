@@ -95,7 +95,9 @@ abstract class Path
 
     public static function cwd(string $path): string
     {
-        return static::build($path, Cwd::get());
+        $cwd = Cwd::get();
+
+        return static::build($path, $cwd);
     }
 
     public static function shard(string $path, int $levels = 2, int $length = 2, string $algorithm = 'md5'): string

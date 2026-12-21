@@ -2,9 +2,7 @@
 
 namespace Mpietrucha\Support\Filesystem;
 
-use Illuminate\Support\Stringable;
 use Mpietrucha\Support\Filesystem;
-use Mpietrucha\Support\Str;
 
 abstract class Touch
 {
@@ -12,14 +10,20 @@ abstract class Touch
     {
         $file = static::build($path, $directory);
 
-        Path::directory(...) |> $file->pipe(...) |> static::directory(...);
+        Path::directory($file) |> static::directory(...);
 
-        return Filesystem::touch(...) |> $file->tap(...) |> static::normalize(...);
+        Filesystem::touch($file);
+
+        return static::normalize($file);
     }
 
     public static function directory(string $path, ?string $directory = null): string
     {
-        return Filesystem::ensureDirectoryExists(...) |> static::build($path, $directory)->tap(...) |> static::normalize(...);
+        $directory = static::build($path, $directory);
+
+        Filesystem::ensureDirectoryExists($directory);
+
+        return static::normalize($directory);
     }
 
     protected static function normalize(string $path): string
@@ -27,8 +31,8 @@ abstract class Touch
         return Path::get($path);
     }
 
-    protected static function build(string $path, ?string $directory = null): Stringable
+    protected static function build(string $path, ?string $directory = null): string
     {
-        return Path::build($path, $directory) |> Str::of(...);
+        return Path::build($path, $directory);
     }
 }

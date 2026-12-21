@@ -48,7 +48,7 @@ abstract class Temporary
             return $path;
         }
 
-        if (Filesystem::exists($path)) {
+        if (Filesystem::unexists($path)) {
             return $path;
         }
 
