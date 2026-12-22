@@ -40,6 +40,26 @@ abstract class Filesystem
         return static::adapter()->missing($path);
     }
 
+    public static function ensureDirectoryExists(string $path, int $mode = 0755, bool $recursive = true): void
+    {
+        $adapter = static::adapter();
+
+        if ($adapter->isDirectory($path)) {
+            return;
+        }
+
+        if ($adapter->makeDirectory($path, $mode, $recursive, true)) {
+            return;
+        }
+
+        /** @phpstan-ignore if.alwaysFalse */
+        if ($adapter->isDirectory($path)) {
+            return;
+        }
+
+        RuntimeException::throw('Unable to create directory `%s`', $path);
+    }
+
     public static function cwd(): string
     {
         return getcwd() ?: RuntimeException::throw('Unable to determine the current working directory');
