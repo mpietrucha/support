@@ -30,6 +30,9 @@ class StubRenderer
             return $stub;
         }
 
+        $prefix ??= static::getDefaultPrefix();
+        $suffix ??= static::getDefaultSuffix();
+
         return $replacements->reduce(static function (string $stub, string $value, string $name) use ($prefix, $suffix): string {
             $replacements = [
                 $prefix . $name . $suffix,
