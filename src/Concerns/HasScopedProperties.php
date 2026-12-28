@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mpietrucha\Support\ScopedProperty\Concerns;
+namespace Mpietrucha\Support\Concerns;
 
 use Mpietrucha\Support\ScopedProperty;
 
