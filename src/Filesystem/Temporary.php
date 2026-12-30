@@ -3,60 +3,109 @@
 namespace Mpietrucha\Support\Filesystem;
 
 use Mpietrucha\Support\ClassNamespace;
-use Mpietrucha\Support\Concerns\UtilizableStrings;
 use Mpietrucha\Support\Filesystem;
 use Mpietrucha\Support\Str;
 
 abstract class Temporary
 {
-    use UtilizableStrings;
+    protected static ?string $rootDirectory = null;
 
-    public static function bucket(): string
+    protected static ?string $bucketName = null;
+
+    protected static ?string $bucket = null;
+
+    public static function setRootDirectory(string $rootDirectory): void
     {
+        static::$rootDirectory = $rootDirectory;
+    }
+
+    public static function setBucketName(string $bucketName): void
+    {
+        static::$bucketName = $bucketName;
+    }
+
+    public static function getRootDirectory(): string
+    {
+        if ($rootDirectory = static::$rootDirectory) {
+            return $rootDirectory;
+        }
+
+        return static::$rootDirectory = sys_get_temp_dir();
+    }
+
+    public static function getBucketName(): string
+    {
+        if ($bucketName = static::$bucketName) {
+            return $bucketName;
+        }
+
         $vendor = get_called_class() |> ClassNamespace::vendor(...) |> Str::kebab(...);
 
-        $bucket = static::utilize();
+        $signature = md5($vendor);
 
-        $directory = sprintf('%s-%s', $vendor, md5($bucket));
+        return static::$bucketName = sprintf('%s-%s', $vendor, $signature);
+    }
 
-        return Path::build($directory, $bucket);
+    public static function getBucket(): string
+    {
+        if ($bucket = static::$bucket) {
+            return $bucket;
+        }
+
+        $rootDirectory = static::getRootDirectory();
+
+        $bucketName = static::getBucketName();
+
+        return static::$bucket = Path::build($bucketName, $rootDirectory);
     }
 
     public static function flush(): void
     {
-        static::bucket() |> Filesystem::deleteDirectory(...);
+        static::$bucket = null;
+        static::$bucketName = null;
+        static::$rootDirectory = null;
     }
 
-    public static function file(?string $name = null, ?string $directory = null): string
+    public static function purge(): void
     {
-        return static::path($name, $directory) |> Touch::file(...);
-    }
-
-    public static function directory(?string $name = null, ?string $directory = null): string
-    {
-        return static::path($name, $directory) |> Touch::directory(...);
+        static::getBucket() |> Filesystem::deleteDirectory(...);
     }
 
     public static function path(?string $name = null, ?string $directory = null): string
     {
-        $path = Path::build(
-            Path::join((string) $directory, $name ?? Str::random(32)),
-            static::bucket(),
-        );
+        while (true) {
+            $pathCandidate = static::buildPathCandidate($name, $directory);
 
-        if (is_string($name)) {
-            return $path;
+            if ($name === null) {
+                return Touch::path($pathCandidate);
+            }
+
+            if (Filesystem::unexists($pathCandidate)) {
+                return Touch::path($pathCandidate);
+            }
         }
-
-        if (Filesystem::unexists($path)) {
-            return $path;
-        }
-
-        return static::path($name, $directory);
     }
 
-    protected static function hydrate(): string
+    public static function file(?string $name = null, ?string $directory = null): string
     {
-        return sys_get_temp_dir();
+        $path = static::path($name, $directory);
+
+        return Touch::file($path);
+    }
+
+    public static function directory(?string $name = null, ?string $directory = null): string
+    {
+        $path = static::path($name, $directory);
+
+        return Touch::directory($path);
+    }
+
+    protected static function buildPathCandidate(?string $name = null, ?string $directory = null): string
+    {
+        $candidate = Path::join((string) $directory, $name ?? Str::random(32));
+
+        $bucket = static::getBucket();
+
+        return Path::build($candidate, $bucket);
     }
 }

@@ -6,18 +6,18 @@ use Mpietrucha\Support\Filesystem;
 
 abstract class Touch
 {
-    public static function fileDirectory(string $path, ?string $directory = null): string
+    public static function path(string $path, ?string $directory = null): string
     {
-        $file = static::build($path, $directory);
+        $path = static::build($path, $directory);
 
-        Path::directory($file) |> static::directory(...);
+        Path::directory($path) |> static::directory(...);
 
-        return static::normalize($file);
+        return static::normalize($path);
     }
 
     public static function file(string $path, ?string $directory = null): string
     {
-        Filesystem::touch($file = static::fileDirectory($path, $directory));
+        Filesystem::touch($file = static::path($path, $directory));
 
         return $file;
     }
