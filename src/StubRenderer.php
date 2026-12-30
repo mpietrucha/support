@@ -9,14 +9,28 @@ use Illuminate\Support\Collection;
  */
 class StubRenderer
 {
+    protected static string $defaultPrefix = '{{ ';
+
+    protected static string $defaultSuffix = ' }}';
+
+    public static function setDefaultPrefix(string $defaultPrefix): void
+    {
+        static::$defaultPrefix = $defaultPrefix;
+    }
+
+    public static function setDefaultSuffix(string $defaultSuffix): void
+    {
+        static::$defaultSuffix = $defaultSuffix;
+    }
+
     public static function getDefaultPrefix(): string
     {
-        return '{{';
+        return static::$defaultPrefix;
     }
 
     public static function getDefaultSuffix(): string
     {
-        return '}}';
+        return static::$defaultSuffix;
     }
 
     /**
@@ -24,29 +38,25 @@ class StubRenderer
      */
     public static function render(string $stub, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        $replacements = Collection::make($replacements);
+        $replacements = Collection::make($replacements)->flip();
 
         if ($replacements->isEmpty()) {
             return $stub;
         }
 
-        $prefix ??= static::getDefaultPrefix();
-        $suffix ??= static::getDefaultSuffix();
+        $replacements = $replacements->map(static fn (string $name, string $value): string => Str::wrap(
+            $name,
+            $prefix ?? static::getDefaultPrefix(),
+            $suffix ?? static::getDefaultSuffix(),
+        ))->flip()->all();
 
-        return $replacements->reduce(static function (string $stub, string $value, string $name) use ($prefix, $suffix): string {
-            $replacements = [
-                $prefix . $name . $suffix,
-                sprintf('%s %s %s', $prefix, $name, $suffix),
-            ];
-
-            return Str::replace($replacements, $value, $stub);
-        }, $stub);
+        return Str::swap($replacements, $stub);
     }
 
     /**
      * @param  StubReplacements  $replacements
      */
-    public static function file(string $path, array $replacements, ?string $prefix = null, ?string $suffix = null): string
+    public static function renderFile(string $path, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
         $stub = Filesystem::get($path);
 

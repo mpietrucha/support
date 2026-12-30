@@ -81,11 +81,13 @@ abstract class Filesystem
             return null;
         }
 
-        $process = sprintf('fd --type f --type d --type l --full-path %s | sort | b3sum', $path) |> Process::fromShellCommandline(...);
+        $command = sprintf('fd --type f --type d --type l --full-path %s | sort | b3sum', $path);
+
+        $process = Process::fromShellCommandline($command);
 
         $process->run();
 
-        if ($process->isSuccessful() === false) {
+        if (! $process->isSuccessful()) {
             return null;
         }
 
@@ -114,6 +116,6 @@ abstract class Filesystem
      */
     public static function stub(string $path, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        return StubRenderer::file($path, $replacements, $prefix, $suffix);
+        return StubRenderer::renderFile($path, $replacements, $prefix, $suffix);
     }
 }
