@@ -76,7 +76,7 @@ abstract class Temporary
         while (true) {
             $pathCandidate = static::buildPathCandidate($name, $directory);
 
-            if ($name === null) {
+            if (is_string($name)) {
                 return Touch::path($pathCandidate);
             }
 
