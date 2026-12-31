@@ -38,17 +38,17 @@ class StubRenderer
      */
     public static function render(string $stub, array $replacements, ?string $prefix = null, ?string $suffix = null): string
     {
-        $replacements = Collection::make($replacements)->flip();
+        $replacements = Collection::make($replacements);
 
         if ($replacements->isEmpty()) {
             return $stub;
         }
 
-        $replacements = $replacements->map(static fn (string $name, string $value): string => Str::wrap(
+        $replacements = $replacements->keyBy(static fn (string $value, string $name): string => Str::wrap(
             $name,
             $prefix ?? static::getDefaultPrefix(),
             $suffix ?? static::getDefaultSuffix(),
-        ))->flip()->all();
+        ))->all();
 
         return Str::swap($replacements, $stub);
     }
